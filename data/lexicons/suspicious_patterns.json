@@ -1,0 +1,16 @@
+[
+  "\\bsources say\\b",
+  "\\bsome people (say|claim|believe)\\b",
+  "\\bexperts (say|claim|believe)\\b(?!.*\\bat\\b.*\\buniversity\\b)",
+  "\\bit is (widely )?believed\\b",
+  "\\bmany (are saying|believe|claim)\\b",
+  "\\banonymous (source|official|insider)\\b",
+  "\\ba friend of a friend\\b",
+  "\\beveryone knows\\b",
+  "\\bpeople are saying\\b",
+  "\\bforward (this|to) (at least )?\\d+\\b",
+  "\\b(share|read) before (it's|it gets) deleted\\b",
+  "\\bmainstream media (refuses|won't|hiding|blackout)\\b",
+  "\\bsecret (memo|video|directive|recording|document|order)\\b",
+  "\\bproof of (fraud|conspiracy|coverup|theft)\\b"
+]

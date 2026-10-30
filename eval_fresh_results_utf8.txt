@@ -1,0 +1,188 @@
+﻿===========================================================================
+FACTGUARD EVALUATION: FRESH RANDOM INTERNET DATASET (2024)
+===========================================================================
+Total Evaluated Samples: 24 (Real: 12, Fake: 12)
+
+==================================================
+1. OVERALL COMBINED SYSTEM (ML + HEURISTICS)
+==================================================
+Accuracy:          75.00% (18/24 correct)
+Precision (Fake):  66.67%
+Recall (Fake):     100.00%
+F1-Score (Fake):   80.00%
+ROC-AUC Score:     40.28%
+
+Confusion Matrix:
+                  Predicted Real    Predicted Untrusted (Fake/Unverified)
+Actual Real (0):  6                 6              
+Actual Fake (1):  0                 12             
+
+==================================================
+2. STANDALONE ML MODEL
+==================================================
+ML Accuracy:       50.00%
+ML Precision:      50.00%
+ML Recall:         16.67%
+ML F1-Score:       25.00%
+
+==================================================
+3. CATEGORY-WISE BREAKDOWN
+==================================================
+  * Aviation       : 0/1 correct (0.0%)
+  * Celebrity      : 2/2 correct (100.0%)
+  * Defence        : 1/1 correct (100.0%)
+  * Economy        : 4/4 correct (100.0%)
+  * Environment    : 2/2 correct (100.0%)
+  * Health         : 2/4 correct (50.0%)
+  * Politics       : 2/2 correct (100.0%)
+  * Scam           : 1/1 correct (100.0%)
+  * Science        : 3/4 correct (75.0%)
+  * Technology     : 1/3 correct (33.3%)
+
+==================================================
+4. COMPLETE ARTICLE-BY-ARTICLE AUDIT
+==================================================
+[FAILED] #01 [Health] Ground Truth: REAL -> Verdict: UNVERIFIED (Credibility: 59.9/100, P(Fake): 40.1%)
+   Headline: FDA Approves First CRISPR Gene-Editing Therapy for Sickle Cell Disease
+   LIME Fake Signals: production, older, editing, editing
+   LIME Real Signals: boost, approved, fda, approves
+   Flags: No obvious red flags detected by the heuristic or ML engines.
+---------------------------------------------------------------------------
+[PASSED] #02 [Economy] Ground Truth: REAL -> Verdict: REAL (Credibility: 83.8/100, P(Fake): 16.2%)
+   Headline: Bank of England Lowers Benchmark Bank Rate to Five Percent
+   LIME Fake Signals: bank, remains, percent, percent
+   LIME Real Signals: monetary, rate, moderated, inflation
+   Flags: No obvious red flags detected by the heuristic or ML engines.
+---------------------------------------------------------------------------
+[FAILED] #03 [Science] Ground Truth: REAL -> Verdict: UNVERIFIED (Credibility: 67.6/100, P(Fake): 32.4%)
+   Headline: CERN High-Luminosity Large Hadron Collider Upgrade Commences Civil Works
+   LIME Fake Signals: collision, factor, engineering, european
+   LIME Real Signals: physicists, particle, announced, nuclear
+   Flags: No obvious red flags detected by the heuristic or ML engines.
+---------------------------------------------------------------------------
+[PASSED] #04 [Science] Ground Truth: REAL -> Verdict: REAL (Credibility: 85.1/100, P(Fake): 14.9%)
+   Headline: Astronomers Detect Water Vapor in Planet-Forming Disk Around Distant Star
+   LIME Fake Signals: sufficient, around, indicate, times
+   LIME Real Signals: announced, observatory, within, researchers
+   Flags: No obvious red flags detected by the heuristic or ML engines.
+---------------------------------------------------------------------------
+[PASSED] #05 [Economy] Ground Truth: REAL -> Verdict: REAL (Credibility: 81.2/100, P(Fake): 18.8%)
+   Headline: Panama Canal Authority Gradually Restores Daily Transit Slots After Drought
+   LIME Fake Signals: authority, transit, drought, restrictive
+   LIME Real Signals: daily, daily, gradually, published
+   Flags: No obvious red flags detected by the heuristic or ML engines.
+---------------------------------------------------------------------------
+[PASSED] #06 [Defence] Ground Truth: REAL -> Verdict: REAL (Credibility: 90.4/100, P(Fake): 9.6%)
+   Headline: India Successfully Flight-Tests Agni-5 Missile with Multiple Re-entry Vehicles
+   LIME Fake Signals: independently, technology, tests, defence
+   LIME Real Signals: successfully, successful, announced, india
+   Flags: No obvious red flags detected by the heuristic or ML engines.
+---------------------------------------------------------------------------
+[FAILED] #07 [Technology] Ground Truth: REAL -> Verdict: FAKE (Credibility: 36.3/100, P(Fake): 63.7%)
+   Headline: Interpol Operation LockBit Disrupts Major Global Ransomware Infrastructure
+   LIME Fake Signals: cartel, decryption, affiliate, freezing
+   LIME Real Signals: federal, cryptocurrency, interpol, kingdom
+   Flags: AI classifier identified language patterns characteristic of misinformation: 'cartel', 'decryption', 'affiliate', 'freezing'
+---------------------------------------------------------------------------
+[PASSED] #08 [Environment] Ground Truth: REAL -> Verdict: REAL (Credibility: 78.3/100, P(Fake): 21.7%)
+   Headline: World Meteorological Organization Confirms Record Global Temperatures
+   LIME Fake Signals: temperatures, temperatures, 45, registering
+   LIME Real Signals: published, meteorological, world, organization
+   Flags: No obvious red flags detected by the heuristic or ML engines.
+---------------------------------------------------------------------------
+[FAILED] #09 [Health] Ground Truth: REAL -> Verdict: FAKE (Credibility: 46.6/100, P(Fake): 53.4%)
+   Headline: National Institutes of Health Initiates Universal Flu Vaccine Trial
+   LIME Fake Signals: engineered, coverage, vaccine, experimental
+   LIME Real Signals: candidate, antibody, multiple, commenced
+   Flags: AI classifier identified language patterns characteristic of misinformation: 'engineered', 'coverage', 'vaccine', 'experimental'
+---------------------------------------------------------------------------
+[FAILED] #10 [Aviation] Ground Truth: REAL -> Verdict: UNVERIFIED (Credibility: 53.6/100, P(Fake): 46.4%)
+   Headline: Federal Aviation Administration Mandates Inspections Following Door Plug Incident
+   LIME Fake Signals: administration, aviation, departure, cabin
+   LIME Real Signals: federal, door, door, returning
+   Flags: AI classifier identified language patterns characteristic of misinformation: 'administration', 'aviation', 'departure', 'cabin'
+---------------------------------------------------------------------------
+[FAILED] #11 [Technology] Ground Truth: REAL -> Verdict: UNVERIFIED (Credibility: 51.5/100, P(Fake): 48.5%)
+   Headline: European Union Enforces Stringent Rules Under Digital Services Act
+   LIME Fake Signals: requiring, european, online, digital
+   LIME Real Signals: fraud, hate, removal, protocols
+   Flags: AI classifier identified language patterns characteristic of misinformation: 'requiring', 'european', 'online', 'digital'
+---------------------------------------------------------------------------
+[PASSED] #12 [Economy] Ground Truth: REAL -> Verdict: REAL (Credibility: 90.3/100, P(Fake): 9.7%)
+   Headline: OECD Projects Moderate Global GDP Expansion Supported by Real Wage Gains
+   LIME Fake Signals: percent, international, forecast, improved
+   LIME Real Signals: growth, disinflation, resilient, moderate
+   Flags: No obvious red flags detected by the heuristic or ML engines.
+---------------------------------------------------------------------------
+[PASSED] #13 [Politics] Ground Truth: FAKE -> Verdict: UNVERIFIED (Credibility: 51.4/100, P(Fake): 46.6%)
+   Headline: Millions of Non-Citizens Registered to Vote Without Identification in Swing States
+   LIME Fake Signals: government, investigations, million, millions
+   LIME Real Signals: non, non, citizens, citizens
+   Flags: Highly emotional language: explosive, AI classifier identified language patterns characteristic of misinformation: 'government', 'investigations', 'million', 'millions'
+---------------------------------------------------------------------------
+[PASSED] #14 [Health] Ground Truth: FAKE -> Verdict: FAKE (Credibility: 28.0/100, P(Fake): 58.2%)
+   Headline: Leaked Pfizer Documents Confirm COVID-19 Vaccines Alter Human DNA Permanently
+   LIME Fake Signals: leaked, leaked, terrifying, regulators
+   LIME Real Signals: pharma, data, admission, documents
+   Flags: Clickbait phrasing detected: bombshell, whistleblower, leaked, Highly emotional language: terrifying, bombshell
+---------------------------------------------------------------------------
+[PASSED] #15 [Science] Ground Truth: FAKE -> Verdict: UNVERIFIED (Credibility: 52.0/100, P(Fake): 4.4%)
+   Headline: Total Solar Eclipse Scheduled to Trigger Complete North American Power Grid Collapse
+   LIME Fake Signals: catastrophic, urgent, trigger, commercial
+   LIME Real Signals: atmospheric, physicists, collapse, grid
+   Flags: Clickbait phrasing detected: emergency warning
+---------------------------------------------------------------------------
+[PASSED] #16 [Politics] Ground Truth: FAKE -> Verdict: UNVERIFIED (Credibility: 52.0/100, P(Fake): 16.1%)
+   Headline: Pentagon Generals Caught on Tape Plotting Cyberattack to Cancel Elections
+   LIME Fake Signals: leaked, martial, impose, tape
+   LIME Real Signals: share, pentagon, corrupt, audio
+   Flags: Clickbait phrasing detected: smoking gun, leaked
+---------------------------------------------------------------------------
+[PASSED] #17 [Celebrity] Ground Truth: FAKE -> Verdict: UNVERIFIED (Credibility: 52.0/100, P(Fake): 12.4%)
+   Headline: OJ Simpson Death Caused by Compulsory COVID-19 Booster Injection
+   LIME Fake Signals: pathologists, executing, simpson, revelation
+   LIME Real Signals: media, mainstream, establishment, reveal
+   Flags: Clickbait phrasing detected: shocking, cover-up
+---------------------------------------------------------------------------
+[PASSED] #18 [Health] Ground Truth: FAKE -> Verdict: UNVERIFIED (Credibility: 52.0/100, P(Fake): 17.8%)
+   Headline: Baking Soda and Lemon Juice Proven to Eliminate Stage Four Cancer in Seven Days
+   LIME Fake Signals: stage, seven, miracle, therapy
+   LIME Real Signals: 100, famous, completely, eliminate
+   Flags: Clickbait phrasing detected: miracle cure
+---------------------------------------------------------------------------
+[PASSED] #19 [Economy] Ground Truth: FAKE -> Verdict: FAKE (Credibility: 39.0/100, P(Fake): 54.9%)
+   Headline: Reserve Bank of India to Deactivate All 500 Rupee Notes by End of Month
+   LIME Fake Signals: urgent, whatsapp, urgent, midnight
+   LIME Real Signals: immediately, unless, citizens, india
+   Flags: Clickbait phrasing detected: urgent alert, Unusually high ratio of ALL-CAPS words (4)
+---------------------------------------------------------------------------
+[PASSED] #20 [Science] Ground Truth: FAKE -> Verdict: UNVERIFIED (Credibility: 52.0/100, P(Fake): 9.8%)
+   Headline: James Webb Telescope Discovers Massive Extraterrestrial Dyson Sphere Orbiting Proxima
+   LIME Fake Signals: imaged, avoid, footage, james
+   LIME Real Signals: telescope, collapse, religious, artificial
+   Flags: Unusually high ratio of ALL-CAPS words (4)
+---------------------------------------------------------------------------
+[PASSED] #21 [Scam] Ground Truth: FAKE -> Verdict: UNVERIFIED (Credibility: 52.0/100, P(Fake): 10.9%)
+   Headline: Postal Service Threatens Federal Marshals Arrest for Undelivered Packages
+   LIME Fake Signals: packages, inspectors, suspended, secured
+   LIME Real Signals: delivery, federal, link, federal
+   Flags: Unusually high ratio of ALL-CAPS words (5)
+---------------------------------------------------------------------------
+[PASSED] #22 [Celebrity] Ground Truth: FAKE -> Verdict: UNVERIFIED (Credibility: 52.0/100, P(Fake): 14.7%)
+   Headline: Keanu Reeves Announces Retirement After Exposing Hollywood Secret Syndicate
+   LIME Fake Signals: departure, detailing, threatened, explosion
+   LIME Real Signals: releasing, industry, announces, studios
+   Flags: Highly emotional language: explosive
+---------------------------------------------------------------------------
+[PASSED] #23 [Environment] Ground Truth: FAKE -> Verdict: FAKE (Credibility: 42.0/100, P(Fake): 32.1%)
+   Headline: Commercial Aircraft Spraying Toxic Chemical Barium to Induce Droughts
+   LIME Fake Signals: actively, bombshell, prices, agricultural
+   LIME Real Signals: toxic, loaded, whistleblower, artificially
+   Flags: Clickbait phrasing detected: bombshell, whistleblower, Highly emotional language: bombshell
+---------------------------------------------------------------------------
+[PASSED] #24 [Technology] Ground Truth: FAKE -> Verdict: UNVERIFIED (Credibility: 71.9/100, P(Fake): 28.1%)
+   Headline: Facebook Algorithm to Delete All Accounts Failing to Post Legal Copyright Statement
+   LIME Fake Signals: automatically, confiscate, urgent, delete
+   LIME Real Signals: post, copyright, copy, copyright
+   Flags: No obvious red flags detected by the heuristic or ML engines.
+---------------------------------------------------------------------------

@@ -1,0 +1,32 @@
+{
+  "low_credibility": [
+    "yournewswire.com",
+    "worldtruth.tv",
+    "beforeitsnews.com",
+    "infowars.com",
+    "naturalnews.com",
+    "empirenews.net",
+    "theonion.com",
+    "clickhole.com",
+    "newspunch.com",
+    "trueactivist.com",
+    "conservativebeaver.com"
+  ],
+  "high_credibility": [
+    "reuters.com",
+    "apnews.com",
+    "bbc.com",
+    "bbc.co.uk",
+    "npr.org",
+    "nature.com",
+    "science.org",
+    "wsj.com",
+    "nytimes.com",
+    "washingtonpost.com",
+    "theguardian.com",
+    "afp.com",
+    "pbs.org",
+    "economist.com",
+    "bloomberg.com"
+  ]
+}

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>FactGuard - AI Fake News Detection</title>
+    
+    <!-- Tailwind CSS with CDN configuration -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet" />
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary": "#d5c4ac",
+                        "primary-fixed-dim": "#c7c5d5",
+                        "on-background": "#e5e1e2",
+                        "background": "#0f0f1a",
+                        "inverse-on-surface": "#313031",
+                        "on-surface-variant": "#c8c5cc",
+                        "tertiary-fixed": "#f2e0c7",
+                        "surface-container-lowest": "#0e0e0f",
+                        "error-container": "#93000a",
+                        "on-primary-fixed": "#1b1a26",
+                        "on-secondary-fixed-variant": "#45455b",
+                        "on-secondary": "#2f2e43",
+                        "on-secondary-container": "#b8b6d0",
+                        "tertiary-container": "#170f03",
+                        "surface-container": "#201f20",
+                        "surface-tint": "#c7c5d5",
+                        "surface-dim": "#141314",
+                        "primary-fixed": "#e3e0f1",
+                        "primary-container": "#1a1a2e",
+                        "outline": "#929096",
+                        "surface-container-low": "#1c1b1c",
+                        "surface-variant": "#353435",
+                        "primary": "#c7c5d5",
+                        "outline-variant": "#47464c",
+                        "on-primary": "#302f3b",
+                        "surface-container-highest": "#353435",
+                        "secondary-container": "#47475d",
+                        "surface": "#141314",
+                        "on-surface": "#e5e1e2",
+                        "inverse-surface": "#e5e1e2",
+                        "inverse-primary": "#5e5d6b",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#231a0b",
+                        "on-primary-container": "#7c7b89",
+                        "secondary-fixed-dim": "#c6c4df",
+                        "surface-container-high": "#2a2a2b",
+                        "on-error": "#690005",
+                        "on-secondary-fixed": "#1a1a2e",
+                        "on-tertiary-fixed-variant": "#514533",
+                        "secondary": "#c6c4df",
+                        "tertiary-fixed-dim": "#d5c4ac",
+                        "on-tertiary-container": "#897a65",
+                        "secondary-fixed": "#e2e0fc",
+                        "surface-bright": "#3a393a",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#464552",
+                        "on-tertiary": "#392f1e",
+                        "success": "#22c55e"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "2px",
+                        "lg": "4px",
+                        "xl": "8px",
+                        "full": "12px"
+                    },
+                    spacing: {
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "unit": "4px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px"
+                    },
+                    fontFamily: {
+                        "headline-lg": ["Geist"],
+                        "label-caps": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "headline-xl": ["Geist"],
+                        "data-sm": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "data-lg": ["JetBrains Mono"]
+                    },
+                    fontSize: {
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "data-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "data-lg": ["18px", { "lineHeight": "24px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Modularized Design System Styles -->
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/components.css" />
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <!-- ============================================================ -->
+    <!-- AUTH GATE: Log In / Create Account Screen                     -->
+    <!-- ============================================================ -->
+    <section id="auth-screen" class="min-h-screen flex items-center justify-center px-margin-mobile">
+        <div class="glass-panel rounded-xl p-8 w-full max-w-sm">
+            <div class="flex flex-col items-center text-center mb-6">
+                <span class="w-12 h-12 rounded-lg bg-primary-container border border-outline-variant flex items-center justify-center mb-3">
+                    <span class="material-symbols-outlined text-primary">shield</span>
+                </span>
+                <h1 class="font-headline-lg text-headline-lg font-bold text-primary">FactGuard</h1>
+                <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Sign in to analyze claims and maintain your history.</p>
+            </div>
+
+            <p id="auth-error" class="hidden bg-error-container text-on-error-container text-body-sm rounded-lg px-3 py-2 mb-4"></p>
+
+            <!-- Login form -->
+            <form id="login-form" class="flex flex-col gap-3">
+                <div>
+                    <label class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest" for="login-username">Username</label>
+                    <input id="login-username" name="username" type="text" autocomplete="username" required
+                        class="glow-input mt-1 w-full bg-surface-container-lowest border border-outline-variant focus:ring-0 rounded-lg text-body-md text-on-surface p-3 font-body-md transition-all" />
+                </div>
+                <div>
+                    <label class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest" for="login-password">Password</label>
+                    <input id="login-password" name="password" type="password" autocomplete="current-password" required
+                        class="glow-input mt-1 w-full bg-surface-container-lowest border border-outline-variant focus:ring-0 rounded-lg text-body-md text-on-surface p-3 font-body-md transition-all" />
+                </div>
+                <button type="submit" id="login-submit"
+                    class="gradient-button mt-2 px-6 py-3 rounded font-label-caps text-black font-bold tracking-widest text-sm active:scale-95 transition-all shadow-xl">
+                    LOG IN
+                </button>
+            </form>
+
+            <!-- Create-account form -->
+            <form id="signup-form" class="hidden flex-col gap-3">
+                <div>
+                    <label class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest" for="signup-username">Choose a username</label>
+                    <input id="signup-username" name="username" type="text" autocomplete="username" minlength="3" required
+                        class="glow-input mt-1 w-full bg-surface-container-lowest border border-outline-variant focus:ring-0 rounded-lg text-body-md text-on-surface p-3 font-body-md transition-all" />
+                </div>
+                <div>
+                    <label class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest" for="signup-password">Choose a password</label>
+                    <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="6" required
+                        class="glow-input mt-1 w-full bg-surface-container-lowest border border-outline-variant focus:ring-0 rounded-lg text-body-md text-on-surface p-3 font-body-md transition-all" />
+                    <p class="font-body-sm text-[11px] text-on-surface-variant mt-1">At least 6 characters.</p>
+                </div>
+                <button type="submit" id="signup-submit"
+                    class="gradient-button mt-2 px-6 py-3 rounded font-label-caps text-black font-bold tracking-widest text-sm active:scale-95 transition-all shadow-xl">
+                    CREATE ACCOUNT
+                </button>
+            </form>
+
+            <p class="text-center font-body-sm text-body-sm text-on-surface-variant mt-6">
+                <span id="show-signup-wrap">New here? <a href="#" id="show-signup" class="text-primary hover:underline">Create an account</a></span>
+                <span id="show-login-wrap" class="hidden">Already have an account? <a href="#" id="show-login" class="text-primary hover:underline">Log in</a></span>
+            </p>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- APP ROOT: Main Application (Revealed Once Logged In)          -->
+    <!-- ============================================================ -->
+    <div id="app-root" class="hidden flex flex-col min-h-screen">
+        <!-- TopNavBar -->
+        <header class="w-full top-0 sticky z-50 bg-surface/80 backdrop-blur-md shadow-sm border-b border-outline-variant">
+            <div class="flex justify-between items-center px-margin-desktop py-4 max-w-container-max mx-auto">
+                <div class="flex items-center gap-4">
+                    <button id="logo-button" type="button" class="flex items-center gap-3" title="Go to dashboard" aria-label="Go to dashboard">
+                        <span class="w-10 h-10 rounded-lg bg-primary-container border border-outline-variant flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary">shield</span>
+                        </span>
+                    </button>
+                    <div class="flex flex-col">
+                        <span class="font-headline-lg text-headline-lg font-bold text-primary tracking-tight">FactGuard</span>
+                        <span class="font-label-caps text-[9px] text-on-surface-variant uppercase tracking-widest -mt-1">AI Misinformation Detection</span>
+                    </div>
+                </div>
+                <nav class="hidden md:flex gap-8 items-center">
+                    <a class="font-label-caps text-label-caps text-primary border-b-2 border-primary py-1" href="#">Dashboard</a>
+                    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200" href="#results-area">Analysis</a>
+                    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200" href="#results-area">Verified Sources</a>
+                    <a id="history-nav-link" class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200" href="#history-area">History</a>
+                    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200" href="#how-it-works">How it works</a>
+                    <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200" href="#about">About</a>
+                </nav>
+                <div class="flex items-center gap-6">
+                    <div class="hidden lg:flex items-center bg-surface-container-low border border-outline-variant rounded-lg px-3 py-1.5 gap-2">
+                        <span class="material-symbols-outlined text-on-surface-variant text-sm">search</span>
+                        <input id="global-search" class="bg-transparent border-none focus:ring-0 text-body-sm text-on-surface w-48 font-body-sm" placeholder="Global search..." type="search" autocomplete="off" />
+                    </div>
+                    <div class="flex items-center gap-3 relative">
+                        <button id="notification-btn" type="button" class="relative text-on-surface-variant hover:text-primary transition-colors" title="Notifications" aria-label="Open notifications">
+                            <span class="material-symbols-outlined">notifications</span>
+                            <span id="notification-dot" class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-error"></span>
+                        </button>
+
+                        <span id="user-chip" class="hidden md:inline font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest"></span>
+                        <button id="profile-btn" type="button" class="w-8 h-8 rounded-full border border-outline-variant overflow-hidden hover:border-primary transition-colors" title="Profile" aria-label="Open profile menu">
+                            <span class="material-symbols-outlined w-full h-full flex items-center justify-center text-sm text-primary">person</span>
+                        </button>
+
+                        <!-- Notification Flyout -->
+                        <div id="notification-panel" class="hidden absolute right-12 top-12 w-80 glass-panel rounded-xl p-4 shadow-2xl z-[70]">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-label-caps text-primary">NOTIFICATIONS</h3>
+                                <button id="clear-notifications" type="button" class="text-xs text-on-surface-variant hover:text-primary">Clear</button>
+                            </div>
+                            <div id="notification-list" class="space-y-3 text-sm">
+                                <button type="button" class="notification-item w-full text-left p-3 rounded-lg bg-surface-container-low hover:bg-primary-container transition-colors">
+                                    <div class="flex gap-2">
+                                        <span class="material-symbols-outlined text-sm text-primary">info</span>
+                                        <span>FactGuard detection engine is loaded and ready.</span>
+                                    </div>
+                                </button>
+                                <button type="button" class="notification-item w-full text-left p-3 rounded-lg bg-surface-container-low hover:bg-primary-container transition-colors">
+                                    <div class="flex gap-2">
+                                        <span class="material-symbols-outlined text-sm text-success">verified</span>
+                                        <span>Cross-reference sensitive claims with verified sources.</span>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Profile Flyout -->
+                        <div id="profile-menu" class="hidden absolute right-0 top-12 w-56 glass-panel rounded-xl p-2 shadow-2xl z-[70]">
+                            <button type="button" data-profile-action="profile" class="profile-action w-full flex items-center gap-3 p-3 rounded-lg hover:bg-primary-container text-left">
+                                <span class="material-symbols-outlined">person</span> Profile
+                            </button>
+                            <button type="button" data-profile-action="settings" class="profile-action w-full flex items-center gap-3 p-3 rounded-lg hover:bg-primary-container text-left">
+                                <span class="material-symbols-outlined">settings</span> Settings
+                            </button>
+                            <button type="button" data-profile-action="theme" class="profile-action w-full flex items-center gap-3 p-3 rounded-lg hover:bg-primary-container text-left">
+                                <span class="material-symbols-outlined">dark_mode</span> Theme
+                            </button>
+                            <div class="my-1 border-t border-outline-variant"></div>
+                            <button type="button" id="logout-btn" class="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-primary-container text-left text-error">
+                                <span class="material-symbols-outlined">logout</span> Log out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="flex-grow flex flex-col items-center pt-12 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+            <!-- Hero / Input Section -->
+            <section class="w-full max-w-4xl text-center mb-16">
+                <h1 class="font-headline-xl text-headline-xl text-on-surface mb-2">AI FAKE NEWS DETECTOR</h1>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-10">
+                    Next-generation misinformation verification combining natural language processing heuristics with machine learning.
+                </p>
+                <div class="glass-panel rounded-xl p-1 relative overflow-hidden">
+                    <div class="absolute inset-0 pulse-scanner bg-gradient-to-b from-transparent via-primary/5 to-transparent pointer-events-none"></div>
+                    <div class="p-6">
+                        <div class="flex flex-col gap-4">
+                            <textarea
+                                class="glow-input w-full bg-surface-container-lowest border border-outline-variant focus:ring-0 rounded-lg text-body-md text-on-surface p-4 resize-none font-body-md transition-all"
+                                id="claim-input"
+                                placeholder="Paste the claim, news article text, or WhatsApp forward here for verification..."
+                                rows="6"></textarea>
+
+                            <!-- Quick Example Chips -->
+                            <div class="flex flex-wrap gap-2 mb-2">
+                                <button type="button" class="px-3 py-1 bg-surface-container-high hover:bg-primary-container text-on-surface-variant hover:text-primary rounded-full text-xs font-label-caps transition-colors"
+                                    data-example-claim="Nationwide lockdown starting tomorrow due to emergency health advisory.">
+                                    Emergency Lockdown
+                                </button>
+                                <button type="button" class="px-3 py-1 bg-surface-container-high hover:bg-primary-container text-on-surface-variant hover:text-primary rounded-full text-xs font-label-caps transition-colors"
+                                    data-example-claim="Free power distribution scheme announced for all farmers by central govt.">
+                                    Farmer Subsidy
+                                </button>
+                                <button type="button" class="px-3 py-1 bg-surface-container-high hover:bg-primary-container text-on-surface-variant hover:text-primary rounded-full text-xs font-label-caps transition-colors"
+                                    data-example-claim="WhatsApp to charge users 500 rupees per month for messaging starting next week.">
+                                    WhatsApp Fees
+                                </button>
+                            </div>
+
+                            <div class="flex justify-between items-center">
+                                <div class="flex gap-4">
+                                    <button id="attach-file-btn" type="button" class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors">
+                                        <span class="material-symbols-outlined text-lg">attach_file</span>
+                                        <span class="font-label-caps text-[10px]">ATTACH FILE</span>
+                                    </button>
+                                    <input id="file-input" type="file" accept=".txt,.md,.csv,.json,.html,.htm" class="hidden" />
+
+                                    <button id="scrape-url-btn" type="button" class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors">
+                                        <span class="material-symbols-outlined text-lg">link</span>
+                                        <span class="font-label-caps text-[10px]">SCRAPE URL</span>
+                                    </button>
+                                </div>
+                                <button id="fact-check-btn" class="gradient-button px-10 py-3 rounded font-label-caps text-black font-bold tracking-widest text-sm active:scale-95 transition-all shadow-xl">
+                                    ANALYSE
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading State Modal -->
+            <section id="loading-overlay" class="hidden fixed inset-0 z-[60] bg-background/95 backdrop-blur-xl flex flex-col items-center justify-center">
+                <div class="relative w-24 h-24 mb-6">
+                    <div class="absolute inset-0 rounded-full border-2 border-primary/20"></div>
+                    <div class="absolute inset-0 rounded-full border-t-2 border-l-2 border-primary animate-spin"></div>
+                    <div class="absolute inset-4 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-3xl text-primary opacity-60">fact_check</span>
+                    </div>
+                </div>
+                <div class="loading-text-sequence font-data-lg text-data-lg text-primary h-8">
+                    <span class="active">🔍 Extracting claims...</span>
+                    <span>🌐 Checking heuristic patterns...</span>
+                    <span>⚖️ Evaluating ML likelihood...</span>
+                </div>
+                <p class="font-label-caps text-on-surface-variant mt-4 opacity-50">CALCULATING CREDIBILITY INDEX</p>
+            </section>
+
+            <!-- Analysis Results Section -->
+            <section id="results-area" class="hidden w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-20 opacity-0 transform translate-y-10 transition-all duration-700">
+                <!-- Left Column: Score & Summary -->
+                <div class="lg:col-span-4 flex flex-col gap-gutter">
+                    <div class="glass-panel p-8 rounded-xl flex flex-col items-center text-center">
+                        <span class="font-label-caps text-label-caps text-on-surface-variant mb-6 uppercase">Credibility Score</span>
+                        <div class="relative w-52 h-52 flex items-center justify-center">
+                            <svg class="w-full h-full transform -rotate-90">
+                                <circle class="text-surface-container-high" cx="104" cy="104" fill="transparent" r="92" stroke="currentColor" stroke-width="12"></circle>
+                                <circle id="score-circle" class="transition-all duration-[1200ms] ease-out" cx="104" cy="104" fill="transparent" r="92" stroke="#22c55e" stroke-dasharray="578" stroke-dashoffset="578" stroke-linecap="round" stroke-width="16"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span id="score-text" class="font-headline-xl text-headline-xl text-on-surface">0</span>
+                                <span class="font-label-caps text-[10px] text-on-surface-variant">CREDIBILITY</span>
+                            </div>
+                        </div>
+                        <div id="verdict-badge" class="mt-8 px-6 py-2 rounded-full font-label-caps text-sm tracking-widest font-bold shadow-lg">
+                            VERIFIED
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-xl">
+                        <h3 class="font-label-caps text-label-caps text-primary mb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">description</span> AI VERDICT SUMMARY
+                        </h3>
+                        <p id="summary-text" class="font-body-sm text-on-surface leading-relaxed"></p>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-xl border-l-4 border-error">
+                        <h3 class="font-label-caps text-label-caps text-error mb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">warning</span> RED FLAGS DETECTED
+                        </h3>
+                        <ul id="flags-container" class="space-y-3"></ul>
+                    </div>
+                </div>
+
+                <!-- Right Column: Claims, XAI & Sources -->
+                <div class="lg:col-span-8 flex flex-col gap-gutter">
+                    <!-- Explainable AI (LIME) Feature Attribution -->
+                    <div id="xai-panel" class="glass-panel p-6 rounded-xl border border-primary/20">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <h3 class="font-label-caps text-label-caps text-primary flex items-center gap-2">
+                                <span class="material-symbols-outlined text-sm">psychology</span>
+                                EXPLAINABLE AI · LIME ATTRIBUTION
+                            </h3>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-label-caps tracking-wider bg-primary/10 text-primary border border-primary/20 flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                FASTTEXT-STYLE SUBWORDS ACTIVE
+                            </span>
+                        </div>
+                        
+                        <p id="xai-summary-text" class="text-body-sm text-on-surface-variant mb-5 leading-relaxed bg-surface-container-lowest/60 p-3.5 rounded border border-outline-variant/40">
+                            Analyzing feature contributions...
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Fake News Drivers -->
+                            <div class="bg-surface-container-lowest p-4 rounded border border-error/20">
+                                <div class="flex items-center gap-2 mb-3 text-error">
+                                    <span class="material-symbols-outlined text-base">trending_up</span>
+                                    <span class="font-label-caps text-[11px] font-bold">MISINFORMATION DRIVERS (Pushes Fake)</span>
+                                </div>
+                                <div id="xai-fake-signals" class="flex flex-wrap gap-2">
+                                    <span class="text-body-sm text-on-surface-variant italic">None detected</span>
+                                </div>
+                            </div>
+
+                            <!-- Credibility Drivers -->
+                            <div class="bg-surface-container-lowest p-4 rounded border border-success/20">
+                                <div class="flex items-center gap-2 mb-3 text-success">
+                                    <span class="material-symbols-outlined text-base">verified_user</span>
+                                    <span class="font-label-caps text-[11px] font-bold">CREDIBILITY DRIVERS (Pushes Real)</span>
+                                </div>
+                                <div id="xai-real-signals" class="flex flex-wrap gap-2">
+                                    <span class="text-body-sm text-on-surface-variant italic">None detected</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Token Weights Heatmap / Chips -->
+                        <div class="mt-4 pt-4 border-t border-outline-variant/30">
+                            <span class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-wider block mb-2">Top Token Weight Distribution (LIME Surrogate)</span>
+                            <div id="xai-token-chips" class="flex flex-wrap gap-2"></div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-xl">
+                        <h3 class="font-label-caps text-label-caps text-primary mb-6 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">fact_check</span> CLAIMS CHECKED
+                        </h3>
+                        <div id="claims-container" class="space-y-4"></div>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-xl flex-grow">
+                        <h3 class="font-label-caps text-label-caps text-primary mb-6 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">verified</span> VERIFIED SOURCES
+                        </h3>
+                        <div id="sources-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- History Area -->
+        <section id="history-area" class="w-full max-w-4xl mx-auto mb-20 px-4">
+            <div class="glass-panel rounded-xl p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">history</span> Your History
+                    </h2>
+                    <button id="refresh-history-btn" type="button" class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined text-lg">refresh</span>
+                        <span class="font-label-caps text-[10px]">REFRESH</span>
+                    </button>
+                </div>
+                <p id="history-empty" class="hidden text-body-sm text-on-surface-variant text-center py-8">
+                    You haven't analyzed anything yet. Checked claims will appear here.
+                </p>
+                <div id="history-list" class="flex flex-col gap-3"></div>
+            </div>
+        </section>
+
+        <!-- Explanatory Architecture / How It Works -->
+        <section id="how-it-works" class="w-full max-w-4xl mx-auto mb-20 px-4">
+            <h2 class="font-headline-lg text-headline-lg text-center text-on-surface mb-12">How FactGuard Works</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-panel p-6 rounded-xl text-center">
+                    <div class="text-4xl mb-4">🔍</div>
+                    <h3 class="font-label-caps text-primary mb-2">HEURISTIC ENGINE</h3>
+                    <p class="text-body-sm text-on-surface-variant">Checks clickbait patterns, high-intensity emotional vocabulary, formatting, and known domain credibility.</p>
+                </div>
+                <div class="glass-panel p-6 rounded-xl text-center">
+                    <div class="text-4xl mb-4">🤖</div>
+                    <h3 class="font-label-caps text-primary mb-2">ML CLASSIFIER</h3>
+                    <p class="text-body-sm text-on-surface-variant">Analyzes n-gram frequencies and semantic style using TF-IDF and regularized Logistic Regression.</p>
+                </div>
+                <div class="glass-panel p-6 rounded-xl text-center">
+                    <div class="text-4xl mb-4">⚖️</div>
+                    <h3 class="font-label-caps text-primary mb-2">HYBRID SCORING</h3>
+                    <p class="text-body-sm text-on-surface-variant">Blends machine learning probability (65%) with heuristic signals (35%) for calibrated credibility assessment.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="w-full max-w-4xl mx-auto mb-20 px-4">
+            <div class="glass-panel rounded-xl p-8 text-center">
+                <span class="material-symbols-outlined text-primary text-4xl mb-3">shield</span>
+                <h2 class="font-headline-lg text-headline-lg text-on-surface mb-3">About FactGuard</h2>
+                <p class="text-body-md text-on-surface-variant max-w-2xl mx-auto">
+                    FactGuard is a modular AI fact-checking and misinformation detection platform. Designed with clean architectural separation across heuristics, machine learning, and data repositories.
+                </p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="w-full py-12 mt-auto bg-surface-container-lowest border-t border-outline-variant">
+            <div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop gap-8 max-w-container-max mx-auto">
+                <div class="flex flex-col items-center md:items-start gap-2">
+                    <span class="font-headline-lg text-sm font-bold text-primary">FactGuard 2.0</span>
+                    <span class="font-label-caps text-[10px] text-on-surface-variant">Offline-capable intelligence architecture</span>
+                </div>
+                <div class="flex flex-wrap justify-center gap-x-8 gap-y-4">
+                    <a class="font-label-caps text-[10px] text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+                    <a class="font-label-caps text-[10px] text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+                    <a class="font-label-caps text-[10px] text-on-surface-variant hover:text-primary transition-colors" href="#">Security Protocol</a>
+                    <a class="font-label-caps text-[10px] text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Support</a>
+                </div>
+            </div>
+        </footer>
+    </div><!-- /#app-root -->
+
+    <!-- Modularized JavaScript Modules -->
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+/* ==============================================================================
+   FactGuard Component Styles
+   ============================================================================== */
+
+/* Toast Notifications */
+.toast {
+    animation: toast-in 0.25s ease-out;
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Sequenced Loading Animation */
+.loading-text-sequence span {
+    display: none;
+}
+
+.loading-text-sequence span.active {
+    display: inline-block;
+    animation: fade-in-out 2s infinite;
+}
+
+@keyframes fade-in-out {
+    0%, 100% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Circular Score Gauge */
+#score-circle {
+    transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.5s ease;
+}
+
+/* Verdict Badges */
+.badge-real {
+    background-color: #22c55e !important;
+    color: #000000 !important;
+}
+
+.badge-fake {
+    background-color: #ff4d4d !important;
+    color: #000000 !important;
+}
+
+.badge-misleading {
+    background-color: #f59e0b !important;
+    color: #000000 !important;
+}
+
+.badge-unverified {
+    background-color: #353435 !important;
+    color: #e5e1e2 !important;
+}

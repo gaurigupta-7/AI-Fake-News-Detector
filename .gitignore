@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+fake_news_model.pkl
+database.db
+.secret_key
+data/welfake.parquet
+True.csv
+Fake.csv
